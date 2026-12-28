@@ -63,7 +63,7 @@ def explain(best: Summary, runner_up: Summary | None) -> str:
     if runner_up is None:
         return "This is the only truck route found."
     if not runner_up.passable:
-        return "It is the only route with no No Travel weather."
+        return "It is the only route without a No Travel stretch."
     names = ("", "Severe miles", "High miles", "average risk", "travel time")
     for i, (mine, other) in enumerate(zip(best.order, runner_up.order)):
         if mine == other or not i:
